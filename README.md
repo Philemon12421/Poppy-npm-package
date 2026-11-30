@@ -2,7 +2,7 @@
 
 # 🐱 poppy-countdown
 
-**A tiny countdown for the web and the terminal, starring Poppy the cat.**<br>
+**A tiny countdown for the web and the terminal, starring Poppy the cat.**<br> 
 She naps while there's time, wakes up as the deadline nears, paces near the end, and celebrates at zero.
 
 [![npm](https://img.shields.io/npm/v/poppy-countdown?color=e53935)](https://www.npmjs.com/package/poppy-countdown)
