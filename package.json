@@ -1,0 +1,51 @@
+{
+  "name": "poppy-countdown",
+  "version": "0.1.0",
+  "description": "A tiny, dependency-free countdown web component starring Poppy the cat, who naps, wakes, paces and celebrates as your deadline approaches.",
+  "keywords": [
+    "countdown",
+    "timer",
+    "deadline",
+    "web-component",
+    "custom-element",
+    "cat",
+    "animation",
+    "svg"
+  ],
+  "author": "Philemon12421",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Philemon12421/Poppy-npm-package.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Philemon12421/Poppy-npm-package/issues"
+  },
+  "homepage": "https://github.com/Philemon12421/Poppy-npm-package#readme",
+  "type": "module",
+  "main": "./src/poppy-countdown.js",
+  "module": "./src/poppy-countdown.js",
+  "types": "./src/poppy-countdown.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/poppy-countdown.d.ts",
+      "default": "./src/poppy-countdown.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./src/poppy-countdown.js"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poppy countdown demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem 1rem; background: #fffaf3; color: #3a2a1c; }
+  h1 { text-align: center; margin: 0 0 .25rem; }
+  p.sub { text-align: center; margin: 0 0 2rem; opacity: .7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem 1.5rem; max-width: 980px; margin: 0 auto; justify-items: center; }
+  .gray { --poppy-fur: #8d939c; --poppy-stripe: #5f656e; --poppy-belly: #eef0f3; --poppy-accent: #3b82f6; }
+</style>
+
+<h1>Poppy countdown</h1>
+<p class="sub">Sleeping &rarr; awake &rarr; pacing &rarr; celebrating</p>
+
+<div class="grid">
+  <poppy-countdown id="a" label="Plenty of time (0%)"></poppy-countdown>
+  <poppy-countdown id="b" label="Getting closer (60%)"></poppy-countdown>
+  <poppy-countdown id="c" label="Nearly there (90%)"></poppy-countdown>
+  <poppy-countdown id="d" label="Finishing in a few seconds" done-text="Done! 🎉"></poppy-countdown>
+  <poppy-countdown id="e" class="gray" label="Themed with CSS variables"></poppy-countdown>
+</div>
+
+<script type="module">
+  // Serve this folder over HTTP (e.g. `npx serve .` from the package root); ES modules don't load from file://
+  import '../src/poppy-countdown.js';
+
+  const now = Date.now(), H = 36e5, D = 24 * H;
+  const set = (id, startOffset, targetOffset) => {
+    const el = document.getElementById(id);
+    el.start = new Date(now + startOffset);
+    el.target = new Date(now + targetOffset);
+  };
+
+  set('a', 0, 10 * D);
+  set('b', -6 * H, 4 * H);
+  set('c', -9 * H, 1 * H);
+  set('d', -60e3, 8e3);
+  set('e', -6 * H, 4 * H);
+
+  const d = document.getElementById('d');
+  d.addEventListener('poppy-mood', (e) => console.log('mood:', e.detail.mood));
+  d.addEventListener('poppy-complete', () => console.log('Poppy says: done!'));
+</script>
