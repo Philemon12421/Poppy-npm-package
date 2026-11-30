@@ -1,6 +1,6 @@
 {
   "name": "poppy-countdown",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A tiny, dependency-free countdown web component starring Poppy the cat, who naps, wakes, paces and celebrates as your deadline approaches.",
   "keywords": [
     "countdown",
