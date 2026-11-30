@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<poppy-countdown id="p" label="My deadline" done-text="Finished!"></poppy-countdown>
+<script type="module">
+  import './src/poppy-countdown.js';
+  const p = document.getElementById('p');
+  p.start = new Date();
+  p.target = new Date(Date.now() + 30000); // 30 seconds from now
+  p.addEventListener('poppy-complete', () => alert('Poppy says done!'));
+</script>

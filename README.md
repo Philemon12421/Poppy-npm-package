@@ -2,7 +2,7 @@
 
 # 🐱 poppy-countdown
 
-**A tiny countdown web component starring Poppy the cat.**<br>
+**A tiny countdown for the web and the terminal, starring Poppy the cat.**<br>
 She naps while there's time, wakes up as the deadline nears, paces near the end, and celebrates at zero.
 
 [![npm](https://img.shields.io/npm/v/poppy-countdown?color=e53935)](https://www.npmjs.com/package/poppy-countdown)
@@ -23,6 +23,7 @@ She naps while there's time, wakes up as the deadline nears, paces near the end,
 - **Themeable.** Change her fur, size and colours with CSS custom properties.
 - **Accessible.** It supports `prefers-reduced-motion`, and the timer is announced with `role="timer"`.
 - **Typed.** TypeScript definitions are included.
+- **Terminal-ready.** A zero-dependency CLI animates Poppy in your terminal too: `npx poppy-countdown 25m`.
 
 ## Install
 
@@ -60,6 +61,46 @@ No bundler? Load it straight from a CDN:
 | 50 – 80% | `awake` | Blinking, tail swishing |
 | 80 – 100% | `pacing` | Walking back and forth, sweat drop |
 | Finished | `done` | Jumping, sparkles, happy eyes |
+
+## Poppy in your terminal
+
+The same package includes a command-line version. Run it without installing anything:
+
+```bash
+npx poppy-countdown 25m "Focus time"
+```
+
+```text
+        /\_/\    z
+       ( -.- )
+        > ^ <
+        (")_(")~
+
+        Focus time
+       00h 08m 00s
+[████░░░░░░░░░░░░░░░░]  20%
+```
+
+Poppy has the same four moods as the web component. Install it globally if you want the short `poppy` command:
+
+```bash
+npm install -g poppy-countdown
+poppy 1h30m "Write the report"
+poppy --target 2026-12-25T09:00 --label Launch
+```
+
+| Option | Description |
+| --- | --- |
+| `<duration>` | `90s`, `25m`, `2h`, `1h30m` or `1d`. A bare number means seconds. |
+| `-t, --target <date>` | Count down to a date instead, e.g. `2026-12-25T09:00`. |
+| `-s, --start <date>` | When the window began, so her mood matches a long project. Default: now. |
+| `-l, --label <text>` | Text shown above the timer. |
+| `--bell` | Ring the terminal bell when time is up. |
+| `--no-color` | Turn colours off. `NO_COLOR` is also honoured. |
+
+- **Ctrl+C** stops it and restores your cursor.
+- **Piped or in CI?** It skips the animation and prints one line whenever Poppy's mood changes.
+- **Exit codes:** `0` when the countdown finishes, `2` for bad input.
 
 ## API
 
@@ -193,8 +234,9 @@ Import the package once and use the tag. In Angular, add `CUSTOM_ELEMENTS_SCHEMA
 ```bash
 git clone https://github.com/Philemon12421/Poppy-npm-package.git
 cd Poppy-npm-package
-npm test          # unit tests for the mood logic
-npx serve .       # then open /demo/ to see every mood
+npm test              # unit tests for the mood logic and the CLI
+npx serve .           # then open /demo/ to see every mood in the browser
+node bin/poppy.js 20s # try the terminal version
 ```
 
 Contributions are welcome. Please open an issue first for larger changes.
